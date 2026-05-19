@@ -3,342 +3,70 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CampusNav — Campus Navigation</title>
+    <base href="/web/" />
+    <title>J.V. Jain College — Campus Navigation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="css/front.css" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
-    <header class="site-header">
-      <div class="site-header__inner">
-        <a href="#map" class="logo" data-nav="map">CampusNav</a>
-        <nav class="primary-nav" aria-label="Primary">
-          <a href="#map" class="is-active" data-nav="map">Map</a>
-          <a href="#directory" data-nav="directory">Directory</a>
-          <a href="#facilities" data-nav="facilities">Facilities</a>
-        </nav>
-        <div class="site-header__tools">
-          <label class="search-field">
-            <span class="visually-hidden">Search buildings</span>
-            <svg class="search-field__icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
-              />
-            </svg>
-            <input type="search" id="global-search" placeholder="Search buildings…" autocomplete="off" />
-          </label>
-          <a href="#emergency" class="link-emergency" data-nav="emergency">Emergency</a>
-          <button type="button" class="avatar" aria-label="Profile (demo)">A</button>
-        </div>
-      </div>
+    <header class="landing-header">
+      <img src="assets/front/CollegeLogo.jpeg" width="1200" height="200" alt="J.V. Jain College logo" />
     </header>
 
-    <div class="layout">
-      <aside class="sidebar" aria-label="Quick navigation">
-        <section class="sidebar__block">
-          <h2 class="sidebar__title">Quick access</h2>
-          <ul class="quick-list" id="quick-access"></ul>
-        </section>
-        <section class="sidebar__block">
-          <h2 class="sidebar__title">Departments</h2>
-          <ul class="dept-filters">
-            <li><button type="button" class="chip is-active" data-filter="all">All</button></li>
-            <li><button type="button" class="chip" data-filter="Science">Science</button></li>
-            <li>
-              <button type="button" class="chip" data-filter="Arts &amp; Humanities">Arts &amp; Humanities</button>
-            </li>
-            <li><button type="button" class="chip" data-filter="Administration">Administration</button></li>
-          </ul>
-          <ul class="dept-links" id="dept-links"></ul>
-        </section>
-      </aside>
+    <section class="landing-hero">
+      <h1>Welcome to J.V. Jain College<br />Saharanpur</h1>
+      <p>Find departments, classrooms, labs, and offices across campus — without getting lost.</p>
+      <a class="landing-cta" href="app.html">Open campus navigation →</a>
+    </section>
 
-      <main id="main" class="main">
-        <section id="view-map" class="view view--map is-visible" data-view="map">
-          <div class="map-toolbar">
-            <nav class="breadcrumbs" aria-label="Breadcrumb">
-              <span>Main Campus</span>
-              <span aria-hidden="true">/</span>
-              <span>Ground level</span>
-            </nav>
-            <div class="layer-toggle" role="group" aria-label="Map layers">
-              <button type="button" class="layer-btn is-active" data-layer="all">All layers</button>
-              <button type="button" class="layer-btn" data-layer="academic">Academic</button>
-              <button type="button" class="layer-btn" data-layer="administration">Administration</button>
-              <button type="button" class="layer-btn" data-layer="recreation">Recreation</button>
-            </div>
-          </div>
+    <hr />
 
-          <div class="map-shell">
-            <div class="map-grid" id="campus-map" role="application" aria-label="Interactive campus map">
-              <!-- TOP STRIP -->
-              <button type="button" class="map-cell map-cell--academic mc--homesci" data-loc="home-science">
-                <span class="map-cell__title">Faculty of Home Science</span>
-              </button>
-              <button type="button" class="map-cell map-cell--admin mc--iqac" data-loc="iqac">
-                <span class="map-cell__title">IQAC</span>
-              </button>
-              <button type="button" class="map-cell map-cell--admin mc--conf" data-loc="conference-admin">
-                <span class="map-cell__title">Conf. Room (Admin)</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--library" data-loc="main-library">
-                <span class="map-cell__title">Library</span>
-              </button>
-              <button type="button" class="map-cell map-cell--rec mc--kalangan" data-loc="kalangan">
-                <span class="map-cell__title">Kalangan Hall</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--rm27" data-loc="room-27">
-                <span class="map-cell__title">27</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--chem" data-loc="chemistry-office">
-                <span class="map-cell__title">Department of Chemistry</span>
-              </button>
+    <section class="landing-map" aria-label="Campus overview map">
+      <img src="assets/front/CollegeMap.png" width="900" height="500" alt="J.V. Jain College campus map overview" />
+    </section>
 
-              <!-- UPPER ROW (labs, physics, math, commerce) -->
-              <button type="button" class="map-cell map-cell--academic mc--phylabbsc" data-loc="physics-lab-bsc">
-                <span class="map-cell__title">BSc Physics Lab</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--phylabmsc" data-loc="physics-lab-msc">
-                <span class="map-cell__title">MSc Physics Lab</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--physics" data-loc="physics-dept">
-                <span class="map-cell__title">Department of Physics</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--mathcs" data-loc="math-cs">
-                <span class="map-cell__title">Dept. of Maths and CS</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--commerce" data-loc="commerce">
-                <span class="map-cell__title">Faculty of Commerce</span>
-              </button>
+    <hr />
 
-              <!-- NUMBERED ROOMS ROW -->
-              <div class="map-cell map-cell--util mc--boys-toilet" data-static="true">
-                <span class="map-cell__title">Boys’ Toilet</span>
-              </div>
-              <button type="button" class="map-cell map-cell--academic mc--rm20" data-loc="room-20">
-                <span class="map-cell__title">20</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--rm21" data-loc="room-21">
-                <span class="map-cell__title">21</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--rm22" data-loc="room-22">
-                <span class="map-cell__title">22</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--polsci" data-loc="pol-science">
-                <span class="map-cell__title">Department of Political Science</span>
-              </button>
-              <button type="button" class="map-cell map-cell--admin mc--proctorial" data-loc="proctorial">
-                <span class="map-cell__title">Proctorial Room</span>
-              </button>
-              <button type="button" class="map-cell map-cell--admin mc--dean" data-loc="dean">
-                <span class="map-cell__title">Dean Office</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--rm23" data-loc="room-23">
-                <span class="map-cell__title">23</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--rm24" data-loc="room-24">
-                <span class="map-cell__title">24</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--rm25" data-loc="room-25">
-                <span class="map-cell__title">25</span>
-              </button>
-              <button type="button" class="map-cell map-cell--rec mc--girls-cr" data-loc="girls-common-room">
-                <span class="map-cell__title">Girls’ Common Room</span>
-              </button>
-              <div class="map-cell map-cell--util mc--girls-toilet" data-static="true">
-                <span class="map-cell__title">Girls’ Toilet</span>
-              </div>
+    <section class="landing-section landing-about">
+      <h2>J.V. Jain College Navigation Map</h2>
+      <p>
+        Campus Navigation is a smart college navigation platform designed to help new students easily find
+        departments, classrooms, offices, labs, and important facilities inside the campus. With an interactive
+        campus map and quick access features, students can save time and navigate the college without confusion.
+      </p>
+    </section>
 
-              <!-- WEST PERIMETER (Gate 3, Temple, Water, Rooms 54–56) -->
-              <button type="button" class="map-cell map-cell--rec mc--gate3" data-loc="gate-3">
-                <span class="map-cell__title">Gate No. 3</span>
-              </button>
-              <button type="button" class="map-cell map-cell--rec mc--temple" data-loc="temple-block">
-                <span class="map-cell__title">Temple</span>
-              </button>
-              <div class="map-cell map-cell--util mc--water" data-static="true">
-                <span class="map-cell__title">Water</span>
-              </div>
-              <button type="button" class="map-cell map-cell--academic mc--rm54" data-loc="room-54">
-                <span class="map-cell__title">54</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--rm55" data-loc="room-55">
-                <span class="map-cell__title">55</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--rm56" data-loc="room-56">
-                <span class="map-cell__title">56</span>
-              </button>
+    <hr />
 
-              <!-- CENTRAL: BASKETBALL / SPINE / GARDEN -->
-              <button type="button" class="map-cell map-cell--rec mc--basketball" data-loc="basketball">
-                <span class="map-cell__title">Basket Ball Court</span>
-                <span class="map-cell__icon" aria-hidden="true">🏀</span>
-              </button>
-              <div class="map-cell map-cell--corridor mc--spine" data-static="true">
-                <span class="map-cell__corridor-label">Main spine (N ↑ / S ↓)</span>
-              </div>
-              <button type="button" class="map-cell map-cell--rec mc--garden" data-loc="garden">
-                <span class="map-cell__title">Garden</span>
-              </button>
+    <section class="landing-section landing-founder">
+      <img src="assets/front/FounderJvJainCollege.jpeg" width="200" height="200" alt="Portrait of the college founder" />
+      <p>
+        Lt. Shri Rai Sahab Lala Praduman Kumar Jain<br />
+        <em>(The founder of J.V. Jain College)</em>
+      </p>
+    </section>
 
-              <!-- EAST ADMIN STACK -->
-              <button type="button" class="map-cell map-cell--admin mc--accounts" data-loc="accounts">
-                <span class="map-cell__title">Account Office</span>
-              </button>
-              <button type="button" class="map-cell map-cell--rec mc--gate2" data-loc="gate-2">
-                <span class="map-cell__title">Gate No. 2</span>
-              </button>
-              <button type="button" class="map-cell map-cell--admin mc--scholarship" data-loc="dept-scholarship">
-                <span class="map-cell__title">Scholarship</span>
-              </button>
-              <button type="button" class="map-cell map-cell--admin mc--salary" data-loc="salary-pension">
-                <span class="map-cell__title">Salary / Pension Office</span>
-              </button>
-              <button type="button" class="map-cell map-cell--admin mc--princA" data-loc="principal-pardeep">
-                <span class="map-cell__title">Principal Office (Pardeep Kumar Jain)</span>
-              </button>
-              <button type="button" class="map-cell map-cell--admin mc--princB" data-loc="principal-prachi">
-                <span class="map-cell__title">Principal Office (Prachi Jain)</span>
-              </button>
-              <button type="button" class="map-cell map-cell--admin mc--exam" data-loc="examination">
-                <span class="map-cell__title">Examination Cell</span>
-              </button>
-              <button type="button" class="map-cell map-cell--admin mc--ofcmgmt" data-loc="office-management">
-                <span class="map-cell__title">Office Management</span>
-              </button>
+    <hr />
 
-              <!-- BOTTOM ROW -->
-              <button type="button" class="map-cell map-cell--rec mc--boys-cr" data-loc="boys-common-room">
-                <span class="map-cell__title">Boys’ Common Room</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--rm1" data-loc="room-1">
-                <span class="map-cell__title">1</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--rm2" data-loc="room-2">
-                <span class="map-cell__title">2</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--rm3" data-loc="room-3">
-                <span class="map-cell__title">3</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--rm4" data-loc="room-4">
-                <span class="map-cell__title">4</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--rm5" data-loc="room-5">
-                <span class="map-cell__title">5</span>
-              </button>
-              <button type="button" class="map-cell map-cell--admin mc--selffin" data-loc="self-finance-office">
-                <span class="map-cell__title">Self Finance Office</span>
-              </button>
-              <div class="map-cell map-cell--util mc--stairs" data-static="true">
-                <span class="map-cell__title">Stairs</span>
-              </div>
-              <button type="button" class="map-cell map-cell--rec mc--maingate" data-loc="main-gate">
-                <span class="map-cell__title">MAIN GATE</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--english" data-loc="english">
-                <span class="map-cell__title">English</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--sanskrit" data-loc="sanskrit">
-                <span class="map-cell__title">Sanskrit</span>
-              </button>
-              <button type="button" class="map-cell map-cell--admin mc--career" data-loc="career-cell">
-                <span class="map-cell__title">Career Counselling Cell</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--msccs" data-loc="msc-cs-lab">
-                <span class="map-cell__title">MSc CS Lab</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--bsccs" data-loc="bsc-cs-lab">
-                <span class="map-cell__title">BSc CS Lab</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--sffaculty" data-loc="self-finance-room">
-                <span class="map-cell__title">Faculty Room SF Courses</span>
-              </button>
-              <button type="button" class="map-cell map-cell--academic mc--rm12" data-loc="room-12">
-                <span class="map-cell__title">12</span>
-              </button>
-            </div>
-            <div class="map-legend" role="list">
-              <span class="map-legend__item" role="listitem"><span class="dot dot--academic"></span> Core academic</span>
-              <span class="map-legend__item" role="listitem"><span class="dot dot--admin"></span> Administration</span>
-              <span class="map-legend__item" role="listitem"><span class="dot dot--rec"></span> Recreation</span>
-            </div>
-          </div>
-        </section>
+    <section class="landing-section landing-address">
+      <h2>Address</h2>
+      <p>
+        J.V. Jain College<br />
+        Pradumann Nagar<br />
+        Saharanpur — 247001<br />
+        Phone: <a href="tel:+919456004915">+91-9456004915</a><br />
+        Web: <a href="https://www.jvjaincollege.com" target="_blank" rel="noopener noreferrer">www.jvjaincollege.com</a><br />
+        Email: <a href="mailto:jvjaincollege@gmail.com">jvjaincollege@gmail.com</a>
+      </p>
+    </section>
 
-        <section id="view-directory" class="view" data-view="directory" hidden>
-          <header class="view-header">
-            <h1 class="view-header__title">Building directory</h1>
-            <p class="view-header__lede">Search every office and department linked to your campus photos.</p>
-          </header>
-          <div class="directory-toolbar">
-            <input type="search" class="directory-search" id="directory-search" placeholder="Filter directory…" />
-          </div>
-          <div class="card-grid" id="directory-grid"></div>
-        </section>
-
-        <section id="view-facilities" class="view" data-view="facilities" hidden>
-          <header class="view-header">
-            <h1 class="view-header__title">Facilities &amp; services</h1>
-            <p class="view-header__lede">Quick links and the official campus reference map.</p>
-          </header>
-          <div class="facilities-split">
-            <div class="card card--accent">
-              <h2 class="card__title">Campus map (reference)</h2>
-              <p class="card__body">Open the uploaded floor plan in a new tab or preview it below.</p>
-              <button type="button" class="btn btn--primary" id="open-campus-map">View full map image</button>
-            </div>
-            <figure class="map-preview" id="facilities-map-preview"></figure>
-          </div>
-        </section>
-
-        <section id="view-emergency" class="view" data-view="emergency" hidden>
-          <header class="view-header">
-            <h1 class="view-header__title">Emergency</h1>
-            <p class="view-header__lede">Use official college numbers. This screen is a demo for your project.</p>
-          </header>
-          <ul class="emergency-list">
-            <li><strong>Security desk:</strong> use the Main Gate or nearest gate; ask at the Accounts block during office hours.</li>
-            <li><strong>Medical:</strong> Infirmary — nearest route from Quick access.</li>
-            <li><strong>Local emergency (example):</strong> dial <a href="tel:112">112</a> (India unified emergency).</li>
-          </ul>
-        </section>
-      </main>
-    </div>
-
-    <dialog class="modal" id="detail-modal" aria-labelledby="detail-title">
-      <div class="modal__panel">
-        <button type="button" class="modal__close" id="detail-close" aria-label="Close">×</button>
-        <div class="modal__media" id="detail-media"></div>
-        <div class="modal__body">
-          <p class="modal__eyebrow" id="detail-category"></p>
-          <h2 id="detail-title"></h2>
-          <p id="detail-desc"></p>
-          <div class="modal__actions">
-            <button type="button" class="btn btn--primary" id="detail-route">Directions from Main Gate</button>
-            <button type="button" class="btn btn--ghost" id="detail-map-focus">Show on map</button>
-          </div>
-          <div class="route-panel" id="route-panel" hidden>
-            <h3>Step-by-step</h3>
-            <ol id="route-steps"></ol>
-          </div>
-        </div>
-      </div>
-    </dialog>
-
-    <script src="data.js"></script>
-    <script src="js/core.js"></script>
-    <script src="js/graph.js"></script>
-    <script src="js/modal.js"></script>
-    <script src="js/map.js"></script>
-    <script src="js/sidebar.js"></script>
-    <script src="js/directory.js"></script>
-    <script src="js/views.js"></script>
-    <script src="js/app.js"></script>
+    <footer class="landing-footer">
+      <p>© 2026 J.V. Jain College · Campus Navigation Project</p>
+    </footer>
   </body>
 </html>

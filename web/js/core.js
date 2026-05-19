@@ -1,6 +1,6 @@
 /**
  * core.js — shared namespace, DOM references, mutable UI state, and tiny helpers.
- * All other modules attach themselves to `window.CN` so the load order in index.html stays simple.
+ * All other modules attach themselves to `window.CN` (loaded from app.html).
  */
 (function () {
   "use strict";
@@ -41,7 +41,7 @@
 
   CN.imageUrl = function (loc) {
     if (!loc || !loc.folder || !loc.file) return null;
-    return encodeURI(["..", "Campus Photos", loc.folder, loc.file].join("/"));
+    return encodeURI(["/Campus Photos", loc.folder, loc.file].join("/"));
   };
 
   CN.byId = function (id) {
